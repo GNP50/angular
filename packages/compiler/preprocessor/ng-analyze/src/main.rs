@@ -13,7 +13,8 @@ use std::io::{self, BufRead, Write};
 
 // Analysis allocates heavily from every worker thread at once, which the system allocator handles
 // poorly: this cuts a fifth to a third of the wall time of a large run.
-#[cfg(not(target_arch = "wasm32"))]
+// With the `napi` feature the library already installs it.
+#[cfg(all(not(target_arch = "wasm32"), not(feature = "napi")))]
 #[global_allocator]
 static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 

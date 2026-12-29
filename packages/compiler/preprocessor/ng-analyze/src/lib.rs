@@ -11,6 +11,11 @@
 #![deny(dead_code)]
 #![allow(clippy::too_many_arguments)]
 
+// Same reason as the sidecar's allocator (`main.rs`), for the Node.js addon.
+#[cfg(all(feature = "napi", not(target_arch = "wasm32")))]
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 pub mod analyzer;
 pub mod compiler;
 pub mod evaluator;
